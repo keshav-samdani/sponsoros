@@ -196,7 +196,7 @@ The **"Snapshot as of"** date control in the header re-computes everything as of
 The copilot is told to label the simulated and assumed fields every time it uses them.
 
 ### Growth Copilot: how it works
-- **Model:** Google Gemini (`gemini-flash-latest`, free tier) through function calling. It also works with any OpenAI-compatible endpoint (OpenAI, Groq, OpenRouter).
+- **Model:** Google Gemini (free tier) through function calling: `gemini-flash-lite-latest` by default, with automatic retry and fallback to `gemini-flash-latest` when Google is busy. It also works with any OpenAI-compatible endpoint (OpenAI, Groq, OpenRouter).
 - **No hardcoded answers.** The system prompt holds only rules plus the current as-of date and campaign IDs. Every number comes from one of **14 read tools** that call the same `Engine` functions as the dashboard, so a data change shows up in the next answer:
   `get_overview, get_funnel, get_campaign_metrics, get_diagnostics, get_forecast, get_breakdown, get_timeseries, get_brand, get_opportunity, query_data (generic filter / group / aggregate over any table), list_tasks, get_plan_model, get_data_dictionary, calculate (exact arithmetic)`
 - **Execution with confirmation:** 5 write tools (`create_task, update_task, update_opportunity, update_campaign, log_decision`) only *propose* an action. The UI shows a card, nothing changes until **Confirm**, and the model is then told what actually happened.
@@ -219,7 +219,7 @@ The copilot is told to label the simulated and assumed fields every time it uses
 **Option A: deploy (recommended, ~5 minutes, free)**
 1. Get a free Gemini API key at <https://aistudio.google.com/apikey>.
 2. Push this folder to GitHub, then import it at <https://vercel.com/new>. Build settings come from `vercel.json` (`npm run build`, output `public/`).
-3. In Vercel → Project → Settings → Environment Variables, add `GEMINI_API_KEY`. Optionally add `GEMINI_MODEL` (default `gemini-flash-latest`). Then redeploy.
+3. In Vercel → Project → Settings → Environment Variables, add `GEMINI_API_KEY`. Optionally add `GEMINI_MODEL` (default `gemini-flash-lite-latest`, with automatic fallback to `gemini-flash-latest`). Then redeploy.
 4. Open the URL. The copilot's dot turns green ("Gemini · server").
 
 **Option B: run locally**
