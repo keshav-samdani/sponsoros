@@ -3,7 +3,9 @@
 **RISA Labs · Growth APM assignment · Challenge B (Sponsorship Growth)**
 Keshav Samdani · Dual Degree (EE), IIT Bombay
 
-> **Live app:** `<your-vercel-url>` &nbsp;·&nbsp; **Strategy deck:** `Keshav_RISA_Growth_APM_Strategy.pdf` (3 slides)
+> **Live app:** https://sponsoros-eight.vercel.app &nbsp;·&nbsp; **Code:** https://github.com/keshav-samdani/sponsoros &nbsp;·&nbsp; **Strategy deck:** `Keshav_RISA_Growth_APM_Strategy.pdf` (3 slides)
+>
+> The AI copilot works on the live link with no setup (the Gemini key is kept server-side).
 
 SponsorOS is the command center I'd want if I owned the sponsorship number for a college festival. It has four parts:
 
