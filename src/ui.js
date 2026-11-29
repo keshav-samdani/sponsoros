@@ -350,7 +350,7 @@
       $('#cp-typing') && $('#cp-typing').remove();
       CP.history = CP.history.filter((m, i, a) => !(i === a.length - 1 && m.role === 'user'));
       if (e.message === 'NO_PROVIDER') cpAppend(`<div class="notice">The copilot needs a model. Deploy with <code>GEMINI_API_KEY</code> (see README), or add a free Gemini key under <a href="#" data-act="go" data-v="data">Data & settings</a>.</div>`);
-      else cpAppend(`<div class="notice">Model error: ${esc(e.message)}</div>`);
+      else cpAppend(`<div class="notice">${/demand|overload|unavailable|quota|rate|429|503/i.test(e.message) ? 'Google\'s Gemini model is busy right now (free tier). This is temporary.' : 'Model error: ' + esc(e.message)} <button class="btn sm" data-act="ask" data-q="${esc(q)}">Retry</button></div>`);
     } finally { CP.busy = false; }
   }
 
