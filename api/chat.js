@@ -7,8 +7,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 module.exports = async function handler(req, res) {
   const key = process.env.GEMINI_API_KEY;
-  const defaultModel = process.env.GEMINI_MODEL || 'gemini-flash-latest';
-  const fallbacks = (process.env.GEMINI_FALLBACK_MODELS || 'gemini-flash-lite-latest,gemini-2.5-flash').split(',').map((s) => s.trim()).filter(Boolean);
+  const defaultModel = process.env.GEMINI_MODEL || 'gemini-flash-lite-latest';
+  const fallbacks = (process.env.GEMINI_FALLBACK_MODELS || 'gemini-flash-latest,gemini-2.5-flash').split(',').map((s) => s.trim()).filter(Boolean);
   if (req.method === 'GET') return res.status(200).json({ ok: !!key, model: defaultModel, fallbacks });
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   if (!key) return res.status(500).json({ error: 'GEMINI_API_KEY is not set on the server' });
@@ -16,7 +16,7 @@ module.exports = async function handler(req, res) {
     const { model, body } = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
     const first = (model || defaultModel).replace(/[^a-zA-Z0-9.\-_]/g, '');
     const chain = [first, ...fallbacks.filter((m) => m !== first)];
-    const perAttemptMs = Number(process.env.GEMINI_ATTEMPT_MS || 25000);
+    const perAttemptMs = Number(process.env.GEMINI_ATTEMPT_MS || 22000);
     const deadline = Date.now() + Number(process.env.GEMINI_TOTAL_MS || 55000);
     let last = { status: 500, json: { error: 'no attempt made' } };
     for (let i = 0; i < chain.length; i++) {
