@@ -1,0 +1,8 @@
+{
+  "name": "sponsoros",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SponsorOS: sponsorship growth center + AI copilot for CampusFest (RISA Growth APM assignment, Challenge B)",
+  "scripts": { "build": "node scripts/build.js", "test": "node test/engine.test.js && node test/copilot.test.js" },
+  "dependencies": { "xlsx": "0.18.5" }
+}
