@@ -1,0 +1,22 @@
+require('../src/engine.js'); const E=globalThis.Engine;
+const src=require('../src/source_data.json');
+const st={src, ext:{tasks:[],collections:[],campaignOps:{}}};
+const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m); if(!c) process.exitCode=1;};
+const o=E.overview(st,'2025-04-20');
+ok(o.confirmed_partnerships===24,'24 confirmed'); ok(o.confirmed_value_inr===2240000,'22.4L confirmed'); ok(o.confirmed_cash_value_inr===2000000,'20L cash');
+ok(o.qualified_brands===60,'60 qualified'); ok(o.confirmed_partnerships_goal===28,'goal 28 revised');
+ok(o.open_opportunities===26 && o.open_pipeline_proposed_inr===1440000,'open 20 / 14.4L '+o.open_opportunities+' '+o.open_pipeline_proposed_inr);
+const cm=E.campaignMetrics(st,'2025-04-20'); console.table(cm.map(c=>({c:c.campaign_name,t:c.touches,b:c.brands_reached,pos:c.positive_replies,m:c.meetings_held,q:c.qualified_brands,o:c.opportunities,w:c.confirmed,v:c.confirmed_value_inr})));
+ok(cm.find(c=>c.campaign_id==='SC01').touches===224,'email 224 touches');
+const f=E.funnel(st,'2025-04-20'); console.table(f.steps);
+// snapshot leak test
+const early=E.overview(st,'2025-02-15'); console.log('Feb15',early.confirmed_partnerships,early.target_version,early.confirmed_partnerships_goal); ok(early.confirmed_partnerships===2 && early.confirmed_partnerships_goal===20,'feb15 snapshot');
+const m15=E.overview(st,'2025-03-15'); ok(m15.confirmed_partnerships_goal===28,'revised target active on 3/15');
+console.log(JSON.stringify(E.diagnostics(st,'2025-04-20').flags,null,1));
+const fc=E.forecast(st,'2025-03-20'); console.log('fc 3/20',fc.weighted_open_inr, JSON.stringify(fc.stage_probabilities.cold), JSON.stringify(fc.stage_probabilities.warm));
+console.log(E.query(st,'2025-04-20',{table:'opportunities',filters:[{field:'industry',value:'Mobility'}],aggregate:'sum',field:'confirmed_value_inr'}));
+console.log(E.query(st,'2025-04-20',{table:'contacts',group_by:'job_title'}));
+console.log(E.calculate('2240000/24'), E.calculate('(5+3)*2%'));
+console.log(E.brandDetail(st,'2025-04-20','Beardo').opportunities[0]);
+console.log(E.timeseries(st,'2025-04-20','confirmed_value','week').series.slice(3,8));
+console.log(E.breakdown(st,'2025-04-20','owner').rows);
